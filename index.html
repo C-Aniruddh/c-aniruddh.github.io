@@ -12,415 +12,271 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aniruddh Chandratre — ML Infrastructure</title>
-<meta name="description" content="Aniruddh Chandratre is a senior ML infrastructure engineer working on data platforms, GPU scheduling, and cluster efficiency at Tesla AI.">
-<meta name="color-scheme" content="light">
+<title>Aniruddh Chandratre, distributed systems engineer</title>
+<meta name="description" content="Aniruddh Chandratre is a distributed systems engineer at Tesla AI. He builds the data platform, GPU scheduling and storage that its self-driving and robotics models train on.">
+<meta name="author" content="Aniruddh Chandratre">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101216">
+<link rel="canonical" href="https://aniruddh.tech/">
 
-<meta property="og:title" content="Aniruddh Chandratre — ML Infrastructure">
-<meta property="og:description" content="Senior ML infrastructure engineer working on data platforms, GPU scheduling, and cluster efficiency.">
+<meta property="og:title" content="Aniruddh Chandratre, distributed systems engineer">
+<meta property="og:description" content="The data platform, GPU scheduling and storage behind AI training at Tesla.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://aniruddh.tech/">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23F5EFE7'/%3E%3Cg fill='%238E5DB0'%3E%3Crect x='2' y='2' width='3' height='3'/%3E%3Crect x='6' y='2' width='3' height='3'/%3E%3Crect x='10' y='2' width='3' height='3'/%3E%3Crect x='2' y='6' width='3' height='3'/%3E%3Crect x='6' y='6' width='3' height='3'/%3E%3Crect x='2' y='10' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101216'/%3E%3Cg fill='%23f2b84b'%3E%3Crect x='6' y='8' width='17' height='3.5' rx='1'/%3E%3Crect x='10' y='14.25' width='17' height='3.5' rx='1'/%3E%3Crect x='6' y='20.5' width='17' height='3.5' rx='1'/%3E%3C/g%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Newsreader:opsz,wght@6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<noscript><style>.fig { display: none; }</style></noscript>
 
-<style>
-/* ─── tokens ─────────────────────────────────────────────────────────── */
-:root{
-  --paper:#EFEEE8;
-  --paper-2:#E7E6DE;
-  --ink:#16181C;
-  --ink-2:#4A4F57;
-  --ink-3:#82868D;
-  --rule:#D3D2C8;
-  --rule-2:#C2C1B5;
-  --live:#177D74;
-  --live-ink:#0E5F58;
-  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Aniruddh Chandratre",
+  "url": "https://aniruddh.tech/",
+  "jobTitle": "Senior Software Engineer, ML Infrastructure",
+  "worksFor": { "@type": "Organization", "name": "Tesla" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Arizona State University" },
+  "sameAs": [
+    "https://www.linkedin.com/in/aniruddhchandratre",
+    "https://github.com/C-Aniruddh",
+    "https://scholar.google.com/citations?hl=en&user=qesT3FMAAAAJ"
+  ]
 }
-
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font:400 1rem/1.65 var(--sans);
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--live);outline-offset:3px}
-
-.wrap{max-width:64rem;margin:0 auto;padding:0 1.5rem}
-@media (max-width:34rem){ .wrap{padding:0 1.15rem} }
-
-/* ─── masthead ───────────────────────────────────────────────────────── */
-.masthead{
-  display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;
-  align-items:baseline;justify-content:space-between;
-  padding-block:1.6rem 1.5rem;
-  border-bottom:1px solid var(--rule);
-}
-.masthead__name{
-  font:600 .8rem/1 var(--mono);
-  letter-spacing:.16em;text-transform:uppercase;margin:0;
-}
-.nav{display:flex;flex-wrap:wrap;gap:1.15rem;font:400 .78rem/1 var(--mono);letter-spacing:.03em}
-.nav a{color:var(--ink-2);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
-.nav a:hover{color:var(--ink);border-bottom-color:var(--live)}
-.nav a[data-emph]{color:var(--ink);border-bottom-color:var(--rule-2)}
-
-/* ─── hero ───────────────────────────────────────────────────────────── */
-.hero{padding-block:4.5rem 3rem}
-@media (max-width:48rem){ .hero{padding-block:3rem 2.25rem} }
-
-.hero__display{
-  font:500 clamp(2.15rem,6.2vw,3.7rem)/1.02 var(--mono);
-  letter-spacing:-.05em;
-  margin:0 0 1.75rem;
-  max-width:21ch;
-  text-wrap:balance;
-}
-.hero__display em{font-style:normal;color:var(--live-ink)}
-
-.hero__lead{
-  font-size:clamp(1.02rem,1.9vw,1.22rem);
-  line-height:1.55;
-  color:var(--ink-2);
-  max-width:54ch;
-  margin:0 0 1rem;
-}
-.hero__lead strong{font-weight:500;color:var(--ink)}
-.hero__role{
-  font:500 .78rem/1.5 var(--mono);
-  letter-spacing:.1em;text-transform:uppercase;
-  color:var(--ink-3);margin:0 0 1.4rem;
-}
-
-/* ─── sections ───────────────────────────────────────────────────────── */
-.section{
-  padding-block:3.5rem;
-  border-top:1px solid var(--rule);
-  display:grid;
-  grid-template-columns:9.5rem 1fr;
-  gap:0 2.5rem;
-  align-items:start;
-}
-@media (max-width:52rem){
-  .section{grid-template-columns:1fr;gap:1.35rem;padding-block:2.75rem}
-}
-.section__label{
-  font:600 .68rem/1.5 var(--mono);
-  letter-spacing:.15em;text-transform:uppercase;
-  color:var(--ink-3);margin:.3rem 0 0;
-  position:sticky;top:1.5rem;
-}
-@media (max-width:52rem){ .section__label{position:static;margin:0} }
-.section__body>*:first-child{margin-top:0}
-.section__body>*:last-child{margin-bottom:0}
-.section__body p{max-width:62ch;color:var(--ink-2);margin:0 0 1rem}
-
-/* ─── system entries ─────────────────────────────────────────────────── */
-.sys{margin:0 0 2.5rem}
-.sys:last-child{margin-bottom:0}
-.sys__name{
-  font:500 1.28rem/1.3 var(--mono);letter-spacing:-.025em;
-  margin:0 0 .3rem;color:var(--ink);
-}
-.sys__scope{
-  font:400 .72rem/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;
-  color:var(--live-ink);margin:0 0 .7rem;
-}
-.sys p{margin:0 0 .85rem}
-.sys__facts{
-  list-style:none;margin:0;padding:0;
-  display:flex;flex-wrap:wrap;gap:.4rem .5rem;
-}
-.sys__facts li{
-  font:500 .74rem/1 var(--mono);letter-spacing:.02em;
-  color:var(--ink-2);
-  border:1px solid var(--rule);
-  padding:.4rem .55rem;
-}
-.sys__facts b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-
-/* ─── prior work ─────────────────────────────────────────────────────── */
-.prior,.sys{position:relative;padding-left:3.15rem}
-.prior{margin:0 0 2.1rem}
-.prior:last-child{margin-bottom:0}
-.prior__head{
-  display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline;
-  margin:0 0 .45rem;
-}
-.prior__title{font:500 1rem/1.4 var(--mono);letter-spacing:-.015em;margin:0;color:var(--ink)}
-.prior__title a{border-bottom:1px solid var(--rule-2);text-decoration:none}
-.prior__when{font:400 .72rem/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
-.prior p{margin:0;max-width:62ch;color:var(--ink-2);font-size:.94rem}
-.org-logo{
-  position:absolute;left:0;top:.15rem;width:2rem;height:2rem;
-  object-fit:contain;filter:saturate(.85);
-}
-
-/* ─── publications ───────────────────────────────────────────────────── */
-.pubs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
-.pubs li{padding:.75rem 0;border-bottom:1px solid var(--rule);font-size:.9rem;line-height:1.45}
-.pubs a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule-2)}
-.pubs a:hover{border-bottom-color:var(--live)}
-.pubs span{display:block;margin-top:.2rem;font:400 .7rem/1.4 var(--mono);color:var(--ink-3)}
-@media (max-width:44rem){.pubs{grid-template-columns:1fr}}
-
-/* ─── status ─────────────────────────────────────────────────────────── */
-.status{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem;padding:0;list-style:none}
-.status li{
-  font:500 .74rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
-  border:1px solid var(--live);color:var(--live-ink);
-  padding:.45rem .6rem;
-}
-
-.cta{
-  display:inline-block;
-  font:500 .82rem/1 var(--mono);letter-spacing:.06em;
-  color:var(--live-ink);text-decoration:none;
-  border-bottom:1px solid var(--live);
-  padding-bottom:3px;
-}
-.cta:hover{color:var(--ink);border-bottom-color:var(--ink)}
-
-/* ─── footer ─────────────────────────────────────────────────────────── */
-.foot{
-  border-top:1px solid var(--rule);
-  padding-block:2.25rem 3.5rem;
-  display:flex;flex-wrap:wrap;gap:.85rem 1.5rem;justify-content:space-between;align-items:baseline;
-  font:400 .78rem/1.5 var(--mono);letter-spacing:.02em;color:var(--ink-3);
-}
-.foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-2)}
-.foot a:hover{color:var(--ink);border-bottom-color:var(--live)}
-.foot__links{display:flex;flex-wrap:wrap;gap:1.15rem}
-
-/* ═══ Discovery Loop palette ══════════════════════════════════════════
-   Their colours, our type. IBM Plex Mono still carries the display and every
-   figure — the base stylesheet above sets that, and nothing here touches
-   font-family. Only the tokens and the theme switch live in this block. */
-:root{
-  --paper:#F5EFE7;
-  --paper-2:#EFE7DA;
-  --ink:#1B1A16;
-  --ink-2:#4F4B42;
-  /* Their muted tone is #8B8476, which only reaches 3.25:1 on this paper.
-     It carries column headers and section labels, so it is darkened to 4.84:1. */
-  --ink-3:#6F6859;
-  --rule:#DFD6C6;
-  --rule-2:#CDC2AE;
-  --live:#8E5DB0;
-  --live-ink:#6B3F8C;
-}
-/* The page opens light for every visitor, the way discoveryloop.com does.
-   Dark is opt-in through the masthead toggle and remembered per browser. */
-:root{color-scheme:light}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#1B1A16;
-  --paper-2:#232119;
-  --ink:#F5EFE7;
-  --ink-2:#BDB5A6;
-  --ink-3:#8B8476;
-  --rule:#33302A;
-  --rule-2:#474338;
-  --live:#B98FD8;
-  --live-ink:#C9A6E4;
-}
-
-/* `.section__body p` outranks `.sys__scope` on specificity, so the accent colour
-   the scope line is supposed to carry needs the extra class to actually land. */
-.sys .sys__scope{color:var(--live-ink)}
-
-/* Theme switch */
-.tgl{
-  appearance:none;background:none;cursor:pointer;
-  border:1px solid var(--rule-2);color:var(--ink-2);
-  font:500 .68rem/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
-  padding:.42rem .6rem;
-}
-.tgl:hover{color:var(--ink);border-color:var(--ink-3)}
-</style>
-<script>
-(function(){try{if(localStorage.getItem('theme')==='dark')
-  document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="wrap masthead">
-  <h1 class="masthead__name">Aniruddh&nbsp;Chandratre</h1>
-  <nav class="nav" aria-label="Primary">
-    <a href="#experience">Experience</a>
-    <a href="#publications">Publications</a>
-    <a href="resume/" data-emph>Résumé</a>
-    <a href="mailto:achandratre22@gmail.com">Email</a>
-    <button class="tgl" id="tgl" type="button" aria-label="Toggle dark mode">Dark</button>
+<header class="nav container">
+  <nav class="bar" aria-label="Primary">
+    <a class="bar__name" href="./" aria-label="Aniruddh Chandratre, home">Aniruddh Chandratre</a>
+    <ul class="bar__links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#before">Before</a></li>
+      <li><a href="#papers">Papers</a></li>
+    </ul>
+    <a class="btn btn--quiet btn--nav" href="resume/">Résumé</a>
   </nav>
 </header>
 
-<main>
-  <section class="wrap hero">
-    <p class="hero__role">Senior Engineer, ML Infrastructure · Tesla AI · Palo Alto</p>
-    <h2 class="hero__display">ML infrastructure for <em>large-scale AI</em>.</h2>
-    <p class="hero__lead">
-      I build data platforms, schedulers, and cluster-efficiency systems for Tesla AI.
-      My work supports data operations for <strong>FSD</strong>, <strong>Optimus</strong>,
-      and <strong>Digital Optimus</strong> across large GPU fleets.
-    </p>
-  </section>
+<main id="main">
 
-  <section class="wrap section" id="experience">
-    <h3 class="section__label">Current work</h3>
-    <div class="section__body">
-
-      <article class="sys">
-        <img class="org-logo" src="assets/tesla.svg" alt="Tesla">
-        <h4 class="sys__name">Internal data processing platform</h4>
-        <p class="sys__scope">Tesla AI · internal platform</p>
-        <p>
-          Own a large-scale MapReduce system used for data acquisition, curation, mining,
-          auto-labeling, training, and evaluation. It runs across 10 GPU clusters, processing
-          10B+ jobs per month and parallelizing an average of 3,000 years of compute.
-        </p>
-        <ul class="sys__facts">
-          <li><b>10B</b> jobs / month</li>
-          <li><b>3,000 yr</b> compute / month</li>
-          <li><b>10</b> GPU clusters</li>
-        </ul>
-      </article>
-
-      <article class="sys">
-        <img class="org-logo" src="assets/tesla.svg" alt="">
-        <h4 class="sys__name">Scheduling &amp; live defragmentation</h4>
-        <p class="sys__scope">Tesla AI · GPU infrastructure</p>
-        <p>
-          Built placement and live-defragmentation systems that compact allocations into contiguous
-          topology while clusters remain online. The scheduler operates across a heterogeneous GPU fleet.
-        </p>
-        <ul class="sys__facts">
-          <li><b>250K+</b> H100-equivalent GPUs</li>
-          <li><b>98%</b> effective utilization, fleet average</li>
-          <li><b>24 → 88%</b> usable capacity</li>
-        </ul>
-      </article>
-
-      <article class="sys">
-        <img class="org-logo" src="assets/tesla.svg" alt="">
-        <h4 class="sys__name">Internet-scale data curation</h4>
-        <p class="sys__scope">Tesla AI · FSD · Optimus · Digital Optimus</p>
-        <p>
-          Build pipelines that turn large-scale data acquisition into training-ready datasets,
-          with lineage across artifacts, datasets, training jobs, and models.
-        </p>
-        <ul class="sys__facts">
-          <li><b>end-to-end</b> acquisition → training set</li>
-        </ul>
-      </article>
-
+  <section class="intro" aria-labelledby="name-h">
+    <div class="container story">
+      <div class="story__text">
+        <h1 id="name-h">Aniruddh Chandratre</h1>
+        <p class="sub">Senior Software Engineer, ML Infrastructure, at Tesla AI in Palo Alto</p>
+        <p class="lead">I’m a distributed systems engineer. Since early 2024 I’ve built the infrastructure Tesla AI uses to train its self-driving (FSD) and robotics (Optimus) models.</p>
+        <p>That takes three things: preparing billions of pieces of data a month, keeping well over a hundred thousand GPUs busy, and getting data to them fast enough that none sit waiting. I built a system for each.</p>
+        <div class="actions">
+          <a class="btn" href="resume/">Read my résumé</a>
+          <a class="btn btn--quiet" href="mailto:achandratre22@gmail.com">Email me</a>
+        </div>
+      </div>
+      <div class="fig" data-figure="terrain" data-nudge data-intensity="0.7" data-label="Line drawing of a field of pillars that rises under the pointer, standing for a fleet of GPUs under load."></div>
     </div>
   </section>
 
-  <section class="wrap section" id="before">
-    <h3 class="section__label">Earlier experience</h3>
-    <div class="section__body">
-
-      <article class="prior">
-        <img class="org-logo" src="assets/tesla.svg" alt="Tesla">
-        <div class="prior__head">
-          <h4 class="prior__title">Core data infrastructure — Tesla Manufacturing</h4>
-          <span class="prior__when">2023 – 2024</span>
+  <article class="chapter" id="work" aria-labelledby="data-h">
+    <div class="container story">
+      <div class="story__text">
+        <h2 id="data-h">Preparing the data</h2>
+        <p class="sub">The data platform, since 2024</p>
+        <p>Before a model can learn from a video clip, the clip has to be found, filtered, labeled and checked. At Tesla AI that runs on one platform: an engineer describes a job, and the platform splits it up, spreads it across the GPU clusters and reruns whatever fails.</p>
+        <p>I lead it. It has grown from about 940 million items a month to nearly 20 billion. I rebuilt its core so every pipeline runs under its own isolated controller, which lets a single pipeline be a thousand times larger, and rewrote the workers to stay alive between tasks instead of starting cold. Rented from a public cloud, the CPU and GPU hours it manages would cost almost $7 billion a month.</p>
+        <div class="tech">
+          <h3>Technical details</h3>
+          <ul>
+            <li>A MapReduce-style batch system running on Slurm</li>
+            <li>One isolated controller per pipeline, which raised per-pipeline capacity 1,000×</li>
+            <li>Persistent worker processes that stream items: 4.7 to 7.4× faster per item, retries 16× faster, work planning 8× faster</li>
+            <li>Every task sandboxed with bubblewrap</li>
+            <li>CPU and GPU profiling with Perfetto, and GPU power-floor enforcement</li>
+          </ul>
         </div>
-        <p>
-          Built an edge-to-cloud data broker processing 10B+ manufacturing data points per day
-          across Austin, Berlin, and Fremont. Developed a 5M writes/second durable queue and a
-          distributed cache that cut storage by 80% across 50 deployments.
-        </p>
-      </article>
+      </div>
+      <div class="fig" data-figure="relay" data-label="Line drawing of a hub with four branches of tiles. The path to the tile under the pointer lights hop by hop."></div>
+    </div>
+  </article>
 
-      <article class="prior">
-        <img class="org-logo" src="assets/asu.ico" alt="Arizona State University">
-        <div class="prior__head">
-          <h4 class="prior__title">Graduate research — ASU, DARPA ARCOS</h4>
-          <span class="prior__when">2021 – 2022</span>
+  <article class="chapter" aria-labelledby="sched-h">
+    <div class="container story">
+      <div class="story__text">
+        <h2 id="sched-h">Keeping the GPUs busy</h2>
+        <p class="sub">Scheduling and defragmentation, 2026</p>
+        <p>The newest GPU systems, Nvidia’s NVL72, wire the 72 GPUs in a rack directly to one another, so the largest training jobs need whole racks. A busy cluster has plenty of free GPUs, but scattered. Only 24% of capacity could take a large job.</p>
+        <p>I designed and built the system that fixes this while everything keeps running. It rearranges running work so racks come free whole, steers new jobs to the machines that suit them, and fills idle GPUs with lower-priority work that can be interrupted. Now 88% of that capacity can take a large job. Across the fleet, the equivalent of more than 230,000 Nvidia H100s, utilization went from 94% to 98%. Each point is more than 2,000 GPUs.</p>
+        <div class="tech">
+          <h3>Technical details</h3>
+          <ul>
+            <li>A control plane on Slurm</li>
+            <li>Topology-aware rack defragmentation for NVL72, with clusters online</li>
+            <li>Dynamic node weighting for placement</li>
+            <li>Preemptible backfill of idle GPUs across the fleet</li>
+            <li>Large-job capacity from 24% to 88%, about 3.7×; maintenance packing above 95%</li>
+          </ul>
         </div>
-        <p>
-          Researched formal verification for autonomous systems under DARPA ARCOS with Lockheed
-          Martin. Co-authored PSY-TaLiRo and published eight peer-reviewed papers.
-        </p>
-      </article>
+      </div>
+      <div class="fig" data-figure="cabinet" data-label="Line drawing of a server rack whose blades slide out under the pointer."></div>
+    </div>
+  </article>
 
-      <article class="prior">
-        <img class="org-logo" src="assets/aftershoot.ico" alt="Aftershoot">
-        <div class="prior__head">
-          <h4 class="prior__title">Founding engineer — <a href="https://aftershoot.com/">Aftershoot</a></h4>
-          <span class="prior__when">2020 – 2021</span>
+  <article class="chapter" aria-labelledby="fs-h">
+    <div class="container story">
+      <div class="story__text">
+        <h2 id="fs-h">Getting data to them fast enough</h2>
+        <p class="sub">The training filesystem, 2026, about to enter production</p>
+        <p>Training reads video around the clock. If storage can’t keep up, GPUs sit idle. The commercial filesystem that does this job today costs tens of millions of dollars a year.</p>
+        <p>We are building our own. I designed it and lead the team of six to eight engineers building it. It goes into production in the coming weeks. In testing it reaches line rate and is ahead of our production filesystem on standard supercomputing storage benchmarks.</p>
+        <div class="tech">
+          <h3>Technical details</h3>
+          <ul>
+            <li>Erasure-coded storage</li>
+            <li>A user-space data path: RDMA on the network, SPDK to the drives</li>
+            <li>Decentralized Raft metadata store</li>
+            <li>Pre-production tests: reaches line rate, ahead of the production filesystem on supercomputing storage benchmarks</li>
+          </ul>
         </div>
-        <p>
-          Built the image-ranking model at the core of AfterShoot's photo-culling product,
-          now used by approximately 250,000 photographers.
-        </p>
-      </article>
+      </div>
+      <div class="fig" data-figure="drawer" data-label="Line drawing of a filing cabinet whose drawers slide out under the pointer."></div>
+    </div>
+  </article>
 
+  <article class="chapter" aria-labelledby="also-h">
+    <div class="container story">
+      <div class="story__text">
+        <h2 id="also-h">Two smaller systems</h2>
+        <p class="sub">Scraping, search and lineage</p>
+        <p>One scrapes the internet from seven regions and makes what it collects searchable, with a vector search over more than 50 billion vectors, so a team can describe what it needs and get matching data back.</p>
+        <p>The other tracks lineage: for any model, which datasets and jobs produced it. A large analytics query on that data used to run out of memory after three hours. It now takes 25 seconds.</p>
+        <div class="tech">
+          <h3>Technical details</h3>
+          <ul>
+            <li>Internet-scale scraping on Kubernetes in seven regions</li>
+            <li>Vector search over more than 50 billion vectors in total</li>
+            <li>Lineage across artifacts, datasets, training jobs and models</li>
+            <li>Analytics on embedded ClickHouse (chDB) with 8-byte IDs, over 2.4 billion rows</li>
+            <li>Kafka and Redpanda scaled to 5× the partitions</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fig" data-figure="rebuild" data-label="Line drawing of a tree of tiles. The tile under the pointer rises, and everything that depends on it rises after it."></div>
+    </div>
+  </article>
+
+  <section class="chapter" id="before" aria-labelledby="before-h">
+    <div class="container story">
+      <div class="story__text">
+        <h2 id="before-h">Before Tesla AI</h2>
+        <p>I joined Tesla in 2023, in manufacturing. I built the data broker that carries equipment readings from the factory floor to the cloud: more than 10 billion a day from Austin, Berlin and Fremont.</p>
+        <p>Before that I was a graduate researcher at Arizona State University, on a DARPA program (ARCOS) with Lockheed Martin. The work was finding, automatically, the situations in which an autonomous system fails. I co-wrote the open-source toolbox for it, PSY‑TaLiRo, ran the lab’s Kubernetes cluster, and reviewed papers for IROS, ICRA and CASE.</p>
+        <p>Earlier, I was the founding ML engineer at Aftershoot. I built the model that ranks a photographer’s shots. The company is now backed by Techstars and Headline, valued at $55 million, and used by about 250,000 photographers.</p>
+      </div>
+      <dl class="facts">
+        <div>
+          <dt>2023 to 2024</dt>
+          <dd>Software Engineer, Automation Software <span>Tesla, Fremont</span></dd>
+        </div>
+        <div>
+          <dt>2021 to 2022</dt>
+          <dd>Graduate Research Assistant <span>Arizona State University</span></dd>
+        </div>
+        <div>
+          <dt>2022</dt>
+          <dd>M.S. Robotics and Autonomous Systems <span>Arizona State University, GPA 4.0/4.0</span></dd>
+        </div>
+        <div>
+          <dt>2020 to 2021</dt>
+          <dd>Founding ML Engineer <span>Aftershoot</span></dd>
+        </div>
+        <div>
+          <dt>2020</dt>
+          <dd>B.Tech. Electronics and Telecommunications <span>NMIMS, Mumbai</span></dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <section class="wrap section" id="publications">
-    <h3 class="section__label">Publications</h3>
-    <div class="section__body">
-      <ul class="pubs">
-        <li><a href="https://scholar.google.com/scholar?q=%22Stealthy+attacks+formalized+as+STL+formulas+for+Falsification+of+CPS+Security%22">Stealthy attacks formalized as STL formulas for Falsification of CPS Security</a><span>HSCC · 2023</span></li>
-        <li><a href="https://scholar.google.com/scholar?q=%22Demo+Abstract%3A+Analysing+CPS+Security+with+Falsification+on+the+Microsoft+Flight+Simulator%22">Analysing CPS Security with Falsification on the Microsoft Flight Simulator</a><span>HSCC · 2023</span></li>
-        <li><a href="https://scholar.google.com/scholar?q=%22ARCH-COMP+2022+Category+Report%3A+Falsification+with+Unbounded+Resources%22">ARCH-COMP 2022: Falsification with Unbounded Resources</a><span>ARCH · 2022</span></li>
-        <li><a href="https://scholar.google.com/scholar?q=%22Traffic+Accident+Reconstruction+Using+Monocular+Dashcam+Videos%22">Traffic Accident Reconstruction Using Monocular Dashcam Videos</a><span>2022</span></li>
-        <li><a href="https://scholar.google.com/scholar?q=%22PSY-TaLiRo%3A+A+Python+Toolbox+for+Search-Based+Test+Generation+for+Cyber-Physical+Systems%22">PSY-TaLiRo: A Python Toolbox for Search-Based Test Generation for Cyber-Physical Systems</a><span>FMICS · 2021</span></li>
-        <li><a href="https://scholar.google.com/scholar?q=%22ARCH-COMP+2021+Category+Report%3A+Falsification+with+Validation+of+Results%22">ARCH-COMP 2021: Falsification with Validation of Results</a><span>ARCH · 2021</span></li>
-        <li><a href="https://scholar.google.com/scholar?q=%22Towards+assurance+case+evidence+generation+through+search+based+testing%22">Towards assurance case evidence generation through search based testing</a><span>EMSOFT · 2021</span></li>
-        <li><a href="https://scholar.google.com/scholar?q=%22Optical+Character+Recognition+For+Handwritten+Forms+With+Dynamic+Layout%22">Optical Character Recognition for Handwritten Forms with Dynamic Layout</a><span>iCATccT · 2018</span></li>
+  <section class="chapter" id="papers" aria-labelledby="papers-h">
+    <div class="container">
+      <h2 id="papers-h">Papers</h2>
+      <p class="sub">Eight publications, mostly on testing autonomous systems</p>
+      <ul class="index">
+        <li>
+          <a class="index__title" href="https://doi.org/10.1145/3575870.3587122">Stealthy attacks formalized as STL formulas for falsification of CPS security</a>
+          <span class="index__venue">ACM International Conference on Hybrid Systems: Computation and Control (HSCC), first author</span>
+        </li>
+        <li>
+          <a class="index__title" href="https://doi.org/10.1145/3575870.3589550">Analysing CPS security with falsification on the Microsoft Flight Simulator</a>
+          <span class="index__venue">ACM International Conference on Hybrid Systems: Computation and Control (HSCC), demo</span>
+        </li>
+        <li>
+          <a class="index__title" href="https://scholar.google.com/scholar?q=%22Traffic+Accident+Reconstruction+Using+Monocular+Dashcam+Videos%22">Traffic accident reconstruction using monocular dashcam videos</a>
+          <span class="index__venue">M.S. thesis, Arizona State University</span>
+        </li>
+        <li>
+          <a class="index__title" href="https://arxiv.org/abs/2106.02200">PSY‑TaLiRo: a Python toolbox for search-based test generation for cyber-physical systems</a>
+          <span class="index__venue">International Conference on Formal Methods for Industrial Critical Systems (FMICS), Springer</span>
+        </li>
+        <li>
+          <a class="index__title" href="https://doi.org/10.1145/3477244.3477984">Towards assurance case evidence generation through search-based testing</a>
+          <span class="index__venue">ACM SIGBED International Conference on Embedded Software (EMSOFT)</span>
+        </li>
+        <li>
+          <a class="index__title" href="https://doi.org/10.29007/fhnk">ARCH-COMP 2022 category report: falsification with unbounded resources</a>
+          <span class="index__venue">International Workshop on Applied Verification of Continuous and Hybrid Systems (ARCH), EPiC Series in Computing</span>
+        </li>
+        <li>
+          <a class="index__title" href="https://doi.org/10.29007/xwl1">ARCH-COMP 2021 category report: falsification with validation of results</a>
+          <span class="index__venue">International Workshop on Applied Verification of Continuous and Hybrid Systems (ARCH), EPiC Series in Computing</span>
+        </li>
+        <li>
+          <a class="index__title" href="https://doi.org/10.1109/icatcct44854.2018.9001954">Optical character recognition for handwritten forms with dynamic layout</a>
+          <span class="index__venue">IEEE International Conference on Applied and Theoretical Computing and Communication Technology (iCATccT)</span>
+        </li>
       </ul>
+      <p class="papers__more"><a href="https://scholar.google.com/citations?hl=en&amp;user=qesT3FMAAAAJ">Author lists and citations on Google Scholar</a></p>
     </div>
   </section>
 
-  <section class="wrap section" id="status">
-    <h3 class="section__label">Contact</h3>
-    <div class="section__body">
-      <p><a class="cta" href="mailto:achandratre22@gmail.com">achandratre22@gmail.com</a></p>
-      <p><a class="cta" href="https://www.linkedin.com/in/aniruddhchandratre">LinkedIn</a></p>
+  <section class="close" id="contact" aria-labelledby="contact-h">
+    <div class="container close__grid">
+      <h2 id="contact-h">Contact</h2>
+      <dl class="ledger">
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:achandratre22@gmail.com">achandratre22@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>Résumé</dt>
+          <dd><a href="resume/">aniruddh.tech/resume</a> <a href="Aniruddh_Chandratre_Resume.pdf">PDF</a></dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/aniruddhchandratre">linkedin.com/in/aniruddhchandratre</a></dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/C-Aniruddh">github.com/C-Aniruddh</a></dd>
+        </div>
+      </dl>
     </div>
   </section>
+
 </main>
 
-<footer class="wrap foot">
-  <span>Aniruddh Chandratre · Palo Alto, CA</span>
-  <span class="foot__links">
-    <a href="mailto:achandratre22@gmail.com">achandratre22@gmail.com</a>
-    <a href="https://github.com/C-Aniruddh">GitHub</a>
-    <a href="https://scholar.google.com/citations?hl=en&amp;user=qesT3FMAAAAJ">Scholar</a>
-    <a href="https://www.linkedin.com/in/aniruddhchandratre">LinkedIn</a>
-    <a href="resume/">Résumé</a>
-  </span>
+<footer class="colophon">
+  <div class="container colophon__grid">
+    <p>Aniruddh Chandratre, Palo Alto, California</p>
+    <p>Figures drawn with <a href="https://hairline.lucasmarkes.com">Hairline</a>, by Lucas Marques</p>
+  </div>
 </footer>
 
-
-<script>
-(function(){
-  var root=document.documentElement, btn=document.getElementById('tgl');
-  function isDark(){ return root.getAttribute('data-theme')==='dark'; }
-  function label(){ btn.textContent = isDark() ? 'Light' : 'Dark'; }
-  btn.addEventListener('click',function(){
-    var next = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme',next);
-    try{ localStorage.setItem('theme',next); }catch(e){}
-    label();
-  });
-  label();
-})();
-</script>
+<script type="module" src="assets/figures.js"></script>
 </body>
 </html>

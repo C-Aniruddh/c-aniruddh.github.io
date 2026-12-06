@@ -12,163 +12,159 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aniruddh Chandratre — Résumé</title>
-<meta name="description" content="Senior Engineer, ML Infrastructure at Tesla AI. Cluster scheduling, defragmentation, and the data platform behind FSD, Optimus, and Digital Optimus.">
+<title>Aniruddh Chandratre, résumé</title>
+<meta name="description" content="Résumé of Aniruddh Chandratre, a distributed systems engineer at Tesla AI: the data platform, GPU scheduling and storage its models train on.">
+<meta name="author" content="Aniruddh Chandratre">
+<meta name="theme-color" content="#101216">
+<link rel="canonical" href="https://aniruddh.tech/resume/">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23EFEEE8'/%3E%3Cg fill='%23177D74'%3E%3Crect x='2' y='2' width='3' height='3'/%3E%3Crect x='6' y='2' width='3' height='3'/%3E%3Crect x='10' y='2' width='3' height='3'/%3E%3Crect x='2' y='6' width='3' height='3'/%3E%3Crect x='6' y='6' width='3' height='3'/%3E%3Crect x='2' y='10' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101216'/%3E%3Cg fill='%23f2b84b'%3E%3Crect x='6' y='8' width='17' height='3.5' rx='1'/%3E%3Crect x='10' y='14.25' width='17' height='3.5' rx='1'/%3E%3Crect x='6' y='20.5' width='17' height='3.5' rx='1'/%3E%3C/g%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --ink:#14161A;
-  --ink-2:#33383F;
-  --ink-3:#6E737A;
-  --rule:#C9C8BE;
-  --live:#0E5F58;
-  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
-  --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:#EFEEE8;color:var(--ink);
-  font:400 9.5pt/1.4 var(--sans);
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit;text-decoration:none}
+/* The résumé is a document, not a page of the site: black on white, one page
+   of US Letter, set in the site's two families (Newsreader for everything read,
+   Hanken Grotesk for dates, contact details and section heads). The screen view
+   is the printed sheet laid on the site's graphite, so what you read here is
+   what the PDF holds. */
+:root {
+  --ink: oklch(20% 0.008 250);
+  --ink-2: oklch(38% 0.01 250);
+  --ink-3: oklch(52% 0.01 250);
+  --rule: oklch(80% 0.006 250);
+  --sheet: oklch(100% 0 0);
+  --desk: oklch(17% 0.008 250);
+  --desk-2: oklch(21% 0.009 250);
+  --desk-rule: oklch(42% 0.012 250);
+  --desk-ink: oklch(95% 0.005 250);
+  --desk-muted: oklch(71% 0.01 250);
+  --accent: oklch(82% 0.15 80);
+  --accent-2: oklch(87% 0.14 82);
+  --accent-ink: oklch(18% 0.04 75);
+  --font: "Newsreader", ui-serif, Georgia, serif;
+  --font-label: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 
-.sheet{
-  width:8.5in;min-height:11in;margin:1.5rem auto;
-  background:#fff;padding:0.5in 0.58in 0.46in;
-  box-shadow:0 1px 3px rgba(0,0,0,.13),0 12px 34px rgba(0,0,0,.09);
-}
-
-/* ── header ─────────────────────────────────────────────── */
-.name{
-  font:600 19pt/1 var(--mono);letter-spacing:-.035em;
-  margin:0 0 .11in;color:var(--ink);
-}
-.contact{
-  font:400 8.5pt/1.45 var(--mono);letter-spacing:.005em;
-  color:var(--ink-2);margin:0 0 .06in;
-}
-.contact span{color:var(--rule);margin:0 .3em}
-.contact a{border-bottom:.5pt solid var(--rule)}
-.status{
-  font:500 8.4pt/1.45 var(--mono);letter-spacing:.02em;
-  color:var(--live);margin:0 0 .11in;
-}
-.summary{
-  font-size:9.5pt;line-height:1.45;color:var(--ink-2);
-  margin:0 0 .12in;padding:0 0 .12in;
-  border-bottom:1pt solid var(--ink);
-}
-.summary b{font-weight:600;color:var(--ink)}
-
-/* ── sections ───────────────────────────────────────────── */
-.sec{margin:0 0 .17in}
-.sec:last-child{margin-bottom:0}
-.sec__h{
-  font:600 8.2pt/1 var(--mono);letter-spacing:.17em;text-transform:uppercase;
-  color:var(--ink-3);margin:0 0 .085in;
-  padding-bottom:.04in;border-bottom:.75pt solid var(--rule);
+  --body: 9.1pt;
+  --lead: 1.31;
+  --meta: 8.1pt;
+  --pad-x: 0.54in;
+  --pad-y: 0.4in;
 }
 
-/* ── roles ──────────────────────────────────────────────── */
-.role{margin:0 0 .14in;break-inside:avoid}
-.role:last-child{margin-bottom:0}
-.role__top{display:flex;justify-content:space-between;align-items:baseline;gap:.8em}
-.role__t{font:600 10pt/1.3 var(--sans);margin:0;color:var(--ink)}
-.role__t em{font-style:normal;font-weight:400;color:var(--ink-2)}
-.role a,.kv a{border-bottom:.5pt solid var(--rule)}
-.role__w{
-  font:400 8.2pt/1.32 var(--mono);letter-spacing:.03em;
-  color:var(--ink-3);white-space:nowrap;
-}
-.role__meta{
-  font:400 8.3pt/1.4 var(--mono);letter-spacing:.03em;
-  color:var(--live);margin:.012in 0 .044in;
-}
-ul.pts{margin:0;padding:0;list-style:none}
-ul.pts li{
-  position:relative;padding-left:.128in;margin:0 0 .031in;
-  font-size:9.2pt;line-height:1.4;color:var(--ink-2);
-}
-ul.pts li:last-child{margin-bottom:0}
-ul.pts li::before{
-  content:'';position:absolute;left:0;top:.071in;
-  width:.044in;height:.044in;background:var(--live);
-}
-ul.pts b{font-weight:600;color:var(--ink)}
-ul.pts .m{font-family:var(--mono);font-weight:600;color:var(--ink);
-  font-variant-numeric:tabular-nums;letter-spacing:-.01em;font-size:8.9pt}
-ul.pts q{font-style:italic;quotes:'“' '”'}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 400 var(--body)/var(--lead) var(--font); font-optical-sizing: auto; font-synthesis: none; font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ── compact rows ───────────────────────────────────────── */
-.row{
-  display:flex;justify-content:space-between;align-items:baseline;gap:.8em;
-  margin:0 0 .04in;font-size:9.2pt;line-height:1.38;color:var(--ink-2);
-}
-.row:last-child{margin-bottom:0}
-.row b{font-weight:600;color:var(--ink)}
-.row .when{font:400 8.6pt/1.4 var(--mono);letter-spacing:.03em;color:var(--ink-3);white-space:nowrap}
-.kv{font-size:9.1pt;line-height:1.42;color:var(--ink-2);margin:0 0 .035in}
-.kv:last-child{margin-bottom:0}
-.kv b{font:600 7.9pt/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+/* ── the bar above the sheet (screen only) ───────────────────────────── */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 8.5in; max-width: 100%; margin: 0 auto; padding: 24px 0 0; font-family: var(--font-label); font-size: 15px; line-height: 1; color: var(--desk-muted); }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; }
+.bar__back { text-decoration: underline; text-decoration-color: var(--desk-rule); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.bar__back:hover { color: var(--desk-ink); text-decoration-color: var(--accent); }
+.bar__pdf { padding: 0 16px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-weight: 500; white-space: nowrap; transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+.bar__pdf:hover { border-color: var(--accent-2); background: var(--accent-2); }
 
-/* ── print ──────────────────────────────────────────────── */
-.print-hint{
-  max-width:8.5in;margin:0 auto 1.5rem;padding:0 .6in;
-  font:400 .78rem/1.5 var(--mono);color:var(--ink-3);
-}
-.print-hint a{color:var(--live);border-bottom:1px solid var(--rule)}
+/* ── the sheet ───────────────────────────────────────────────────────── */
+.sheet { width: 8.5in; min-height: 11in; margin: 16px auto 48px; padding: var(--pad-y) var(--pad-x); background: var(--sheet); color: var(--ink); }
 
-/* ── narrow screens ─────────────────────────────────────── */
-/* The sheet is a fixed 8.5in so screen and print stay identical. Below that it
-   has to go fluid, or a phone gets a horizontally scrolling page. Print is
-   unaffected — these are screen-only rules. */
-@media screen and (max-width:8.9in){
-  .sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:1.15rem 1.15rem 1.4rem}
-  .print-hint{padding:0 1.15rem}
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.3in; padding-bottom: 0.11in; border-bottom: 0.75pt solid var(--ink); }
+.head > div { flex: none; }
+.name { font-size: 24pt; font-weight: 500; letter-spacing: -0.022em; line-height: 1; white-space: nowrap; }
+.where { margin-top: 0.06in; font-family: var(--font-label); font-size: var(--meta); color: var(--ink-2); }
+.contact { display: grid; gap: 0.02in; justify-items: end; font-family: var(--font-label); font-size: var(--meta); line-height: 1.34; color: var(--ink-2); white-space: nowrap; }
+.contact a { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 0.5pt; text-underline-offset: 0.18em; }
+.contact span + span, .contact a + a, .contact a + span, .contact span + a { margin-left: 0.14in; }
+
+.summary { margin-top: 0.11in; font-size: 9.7pt; line-height: 1.38; color: var(--ink); text-wrap: pretty; }
+
+.sec { margin-top: 0.135in; }
+.sec__h { margin-bottom: 0.05in; padding-bottom: 0.03in; border-bottom: 0.5pt solid var(--rule); font-family: var(--font-label); font-size: 8.6pt; font-weight: 600; letter-spacing: 0; color: var(--ink-2); }
+
+.role { break-inside: avoid; }
+.role + .role { margin-top: 0.075in; }
+.role__top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.2in; }
+.role__t { font-size: 10.4pt; font-weight: 600; letter-spacing: -0.006em; line-height: 1.3; }
+.role__t span { margin-left: 0.07in; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
+.role__w { font-family: var(--font-label); font-size: var(--meta); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--ink-2); }
+
+.pts { margin-top: 0.035in; padding: 0; list-style: none; }
+/* The marker is an in-flow character, not a positioned box: positioned boxes
+   paint last, which put every bullet after the headings in the PDF's text. */
+.pts li { padding-left: 0.14in; text-indent: -0.14in; text-wrap: pretty; }
+.pts li + li { margin-top: 0.02in; }
+.pts li::before { content: "•"; display: inline-block; width: 0.14in; text-indent: 0; color: var(--ink-3); }
+.pts b { font-weight: 600; }
+.pts ul { margin: 0.012in 0 0; padding: 0; list-style: none; }
+.pts ul li { padding-left: 0.13in; text-indent: -0.13in; }
+.pts ul li + li { margin-top: 0.008in; }
+.pts ul li::before { content: "–"; width: 0.13in; }
+
+.line { display: flex; align-items: baseline; justify-content: space-between; gap: 0.2in; }
+.line + .line, .note + .note { margin-top: 0.028in; }
+.line b, .note b { font-weight: 600; }
+.line span:last-child { font-family: var(--font-label); font-size: var(--meta); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--ink-2); }
+.note { text-wrap: pretty; }
+.pub { display: flex; align-items: baseline; justify-content: space-between; gap: 0.2in; font-size: 8.9pt; line-height: 1.3; }
+.pub + .pub { margin-top: 0.014in; }
+.pub a { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 0.5pt; text-underline-offset: 0.18em; }
+.pub span:last-child { font-family: var(--font-label); font-size: var(--meta); white-space: nowrap; color: var(--ink-2); }
+.note a { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 0.5pt; text-underline-offset: 0.18em; }
+
+/* ── narrow screens: the sheet goes fluid, the type grows ────────────── */
+@media screen and (max-width: 8.9in) {
+  .bar { padding: 12px 16px 0; }
+  .sheet { width: auto; min-height: 0; margin: 12px 0 0; padding: 28px 20px 40px; }
 }
-@media screen and (max-width:34rem){
-  body{font-size:10.5pt}
-  .name{font-size:19pt}
-  .contact,.status{font-size:9.4pt}
-  .summary{font-size:10.4pt}
-  .role__top,.row{flex-wrap:wrap;gap:.1rem .5rem}
-  .role__w,.row .when{white-space:normal}
+@media screen and (max-width: 40rem) {
+  :root { --body: 13pt; --lead: 1.5; --meta: 10.5pt; }
+  .head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .contact { justify-items: start; white-space: normal; line-height: 1.6; }
+  .contact span, .contact a { display: block; margin-left: 0 !important; }
+  .summary { font-size: 13.5pt; }
+  .role__top, .line, .pub { flex-direction: column; gap: 2px; }
+  .pub { font-size: 12pt; }
+  .role__t { font-size: 14pt; }
+  .role__t span { display: block; margin-left: 0; }
+  .role__w, .line span:last-child { white-space: normal; }
 }
 
-@page{size:letter;margin:0}
-@media print{
-  body{background:#fff}
-  .sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:.44in .58in}
-  .print-hint{display:none}
+@page { size: letter; margin: 0; }
+@media print {
+  body { background: var(--sheet); }
+  .bar { display: none; }
+  .sheet { width: auto; min-height: 0; margin: 0; }
 }
+@media (prefers-reduced-motion: reduce) { .bar__pdf { transition: none; } }
 </style>
 </head>
 <body>
 
-<article class="sheet">
+<nav class="bar" aria-label="Résumé">
+  <a class="bar__back" href="../">Back to aniruddh.tech</a>
+  <a class="bar__pdf" href="../Aniruddh_Chandratre_Resume.pdf">Download the PDF</a>
+</nav>
 
-  <h1 class="name">Aniruddh Chandratre</h1>
-  <p class="contact">
-    Palo Alto, CA <span>·</span> +1 (480) 584-2618 <span>·</span>
-    <a href="mailto:achandratre22@gmail.com">achandratre22@gmail.com</a><br>
-    <a href="https://www.linkedin.com/in/aniruddhchandratre">linkedin.com/in/aniruddhchandratre</a> <span>·</span>
-    <a href="https://github.com/C-Aniruddh">github.com/C-Aniruddh</a> <span>·</span>
-    <a href="https://scholar.google.com/citations?hl=en&amp;user=qesT3FMAAAAJ">Google&nbsp;Scholar</a>
-  </p>
-  <p class="status">O-1A (current) · EB-1A approved</p>
+<main class="sheet">
+
+  <header class="head">
+    <div>
+      <h1 class="name">Aniruddh Chandratre</h1>
+      <p class="where">Palo Alto, CA. O-1A visa; EB-1A petition approved.</p>
+    </div>
+    <p class="contact">
+      <span><a href="mailto:achandratre22@gmail.com">achandratre22@gmail.com</a><span>+1 (480) 584-2618</span><a href="https://aniruddh.tech/">aniruddh.tech</a></span>
+      <span><a href="https://www.linkedin.com/in/aniruddhchandratre">linkedin.com/in/aniruddhchandratre</a><a href="https://github.com/C-Aniruddh">github.com/C-Aniruddh</a></span>
+    </p>
+  </header>
 
   <p class="summary">
-    ML infrastructure engineer building distributed data platforms, GPU scheduling, and
-    cluster-efficiency systems for FSD, Optimus, and Digital Optimus across
-    large heterogeneous GPU fleets.
+    Distributed systems engineer. At Tesla AI I lead the platform that prepares training data for FSD and Optimus, built the
+    scheduling that keeps 230,000+ H100-equivalent GPUs busy, and designed and lead its new training filesystem.
   </p>
 
   <section class="sec">
@@ -176,112 +172,100 @@ ul.pts q{font-style:italic;quotes:'“' '”'}
 
     <div class="role">
       <div class="role__top">
-        <h3 class="role__t">Senior Engineer, ML Infrastructure <em>— Tesla AI</em></h3>
-        <span class="role__w">Feb 2024 – Present · Palo Alto, CA</span>
+        <h3 class="role__t">Senior Software Engineer, ML Infrastructure <span>Tesla AI, Palo Alto, CA</span></h3>
+        <span class="role__w">Feb 2024 – Present</span>
       </div>
-      <p class="role__meta">Distributed data platform · GPU scheduling · cluster efficiency</p>
       <ul class="pts">
-        <li>
-          Lead Tesla AI's internal data processing platform for acquisition, curation, mining,
-          auto-labeling, training, and evaluation; it runs <span class="m">10B+ jobs</span> and
-          <span class="m">3,000+ compute-years/month</span> across <span class="m">10</span> GPU clusters.
+        <li><b>Data platform.</b> Lead the batch platform that prepares Tesla AI’s training data (acquisition, curation, labeling, evaluation): teams describe a job and it runs across the GPU clusters, retrying failures.
+          <ul>
+            <li>Rebuilt its core around an isolated controller per pipeline, which let a single pipeline grow 1,000×.</li>
+            <li>Volume has grown from 940M to nearly 20B items a month, on compute worth almost $7B a month at public-cloud prices.</li>
+            <li>Rewrote the worker runtime so workers stay alive between tasks instead of starting cold: 4.7 to 7.4× faster per item, retries 16× faster. Added bubblewrap task sandboxing and Perfetto CPU/GPU profiling.</li>
+          </ul>
         </li>
-        <li>
-          Re-architected the platform core, distributed worker coordination, and memory model,
-          increasing throughput from <span class="m">940M to 15B+</span> data items/month.
+        <li><b>GPU scheduling.</b> Rack-scale GPU systems (NVL72) need whole racks for large jobs, and only 24% of capacity could host one.
+          <ul>
+            <li>Designed and built the control plane on Slurm that repacks running allocations into whole racks while clusters stay online, and backfills idle GPUs with preemptible work.</li>
+            <li>Now 88% can host large jobs, and fleet utilization rose from 94% to 98% across 230,000+ H100-equivalent GPUs.</li>
+          </ul>
         </li>
-        <li>
-          Built scheduling and live defragmentation for a heterogeneous GPU fleet, increasing usable
-          compute capacity from <span class="m">24% to 88%</span> and fleet-wide effective utilization
-          to <span class="m">98%</span>.
+        <li><b>Training filesystem (entering production).</b> Designed a distributed filesystem to replace a commercial one that costs tens of millions of dollars a year, and lead the 6–8 engineers building it.
+          <ul>
+            <li>Erasure coding, a user-space RDMA/SPDK data path, and a decentralized Raft metadata store.</li>
+            <li>In tests it reaches line rate and is ahead of the production filesystem on supercomputing storage benchmarks.</li>
+          </ul>
         </li>
-        <li>
-          Added end-to-end lineage across artifacts, datasets, training jobs, and models for
-          multi-stage pipeline provenance.
+        <li><b>Scraping and search.</b> Built internet-scale scraping across seven regions.
+          <ul>
+            <li>Built vector search over it, more than 50B vectors in total, so teams can find the data worth training on.</li>
+          </ul>
         </li>
-        <li>
-          Built internet-scale acquisition and curation pipelines across Tesla AI programs.
+        <li><b>Lineage and analytics.</b> Built lineage that traces any model back to the datasets and jobs that produced it.
+          <ul>
+            <li>An analytics query that ran out of memory after 3+ hours now finishes in 25 seconds (embedded ClickHouse).</li>
+          </ul>
         </li>
       </ul>
     </div>
 
     <div class="role">
       <div class="role__top">
-        <h3 class="role__t">Software Engineer, Automation Software <em>— Tesla</em></h3>
-        <span class="role__w">Jan 2023 – Jan 2024 · Fremont, CA</span>
+        <h3 class="role__t">Software Engineer, Automation Software <span>Tesla, Fremont, CA</span></h3>
+        <span class="role__w">Jan 2023 – Jan 2024</span>
       </div>
-      <p class="role__meta">Edge-to-cloud data infrastructure for the gigafactories</p>
       <ul class="pts">
-        <li>
-          Designed and shipped an edge-to-cloud data broker processing
-          <span class="m">10B+ manufacturing data points/day</span> across Austin, Berlin, and Fremont.
-        </li>
-        <li>
-          Developed an mmap-backed durable queue sustaining <span class="m">5M writes/s</span> on
-          NFS-backed Kubernetes volumes and a distributed cache processing
-          <span class="m">10M entries/s</span>, cutting storage <span class="m">80%</span> across
-          <span class="m">50</span> deployments.
-        </li>
-        <li>
-          Built and operated <span class="m">20</span> high-availability services for factory insights.
-        </li>
+        <li>Built the edge-to-cloud broker carrying 10B+ equipment readings a day from the Austin, Berlin and Fremont factories.</li>
+        <li>Built its durable queue (mmap-backed, 5M writes/s) and a distributed cache that cut storage 80% across 50 deployments.</li>
       </ul>
     </div>
 
     <div class="role">
       <div class="role__top">
-        <h3 class="role__t">Graduate Research Assistant <em>— ASU, Cyber-Physical Systems Lab</em></h3>
-        <span class="role__w">Jan 2021 – Dec 2022 · Tempe, AZ</span>
+        <h3 class="role__t">Graduate Research Assistant, Cyber-Physical Systems Lab <span>Arizona State University</span></h3>
+        <span class="role__w">Jan 2021 – Dec 2022</span>
       </div>
       <ul class="pts">
-        <li>
-          Researched formal verification under <a href="https://www.darpa.mil/research/programs/automated-rapid-certification-of-software">DARPA ARCOS</a> with Lockheed Martin; co-authored
-          PSY-TaLiRo and operated the Kubernetes cluster for high-volume simulation workloads.
-        </li>
+        <li>Researched how to find automatically where an autonomous system fails (<a href="https://www.darpa.mil/research/programs/automated-rapid-certification-of-software">DARPA ARCOS</a>, with Lockheed Martin).</li>
+        <li>Co-authored the PSY‑TaLiRo toolbox, ran the lab’s Kubernetes cluster, and reviewed papers for IROS, ICRA and CASE.</li>
       </ul>
     </div>
 
     <div class="role">
       <div class="role__top">
-        <h3 class="role__t">Founding ML Engineer <em>— <a href="https://aftershoot.com/">Aftershoot</a></em></h3>
-        <span class="role__w">Aug 2020 – Jan 2021 · Remote</span>
+        <h3 class="role__t">Founding ML Engineer <span>Aftershoot, remote</span></h3>
+        <span class="role__w">Aug 2020 – Jan 2021</span>
       </div>
       <ul class="pts">
-        <li>
-          Built the image-ranking model at the core of AfterShoot's photo-culling product,
-          now used by approximately <span class="m">250K</span> photographers.
-        </li>
+        <li>Built the photo-ranking model at the core of its culling product, now used by about 250,000 photographers.</li>
+        <li>The company has since been backed by Techstars and Headline and is valued at $55M.</li>
       </ul>
     </div>
-
   </section>
 
   <section class="sec">
     <h2 class="sec__h">Education</h2>
-    <div class="row">
-      <span><b>M.S. Robotics &amp; Autonomous Systems (AI)</b> — Arizona State University · 4.0/4.0, Distinction Medal</span>
-      <span class="when">2022</span>
-    </div>
-    <div class="row">
-      <span><b>B.Tech Electronics &amp; Telecommunications</b> — NMIMS MPSTME, Mumbai · Dean's List</span>
-      <span class="when">2020</span>
-    </div>
+    <p class="line"><span><b>M.S. Robotics and Autonomous Systems (AI)</b>, Arizona State University. GPA 4.0/4.0, Distinction Medal.</span><span>2022</span></p>
+    <p class="line"><span><b>B.Tech. Electronics and Telecommunications</b>, NMIMS, Mumbai. Dean’s List; five national hackathon wins.</span><span>2020</span></p>
   </section>
 
   <section class="sec">
-    <h2 class="sec__h">Research, Awards &amp; Tooling</h2>
-    <p class="kv"><b>Publications</b> &nbsp;<a href="https://scholar.google.com/citations?hl=en&amp;user=qesT3FMAAAAJ">8 peer-reviewed papers · 174 citations</a> — HSCC, EMSOFT, FMICS, ARCH. First author, HSCC 2023: <i>Stealthy Attacks Formalized as STL Formulas for Falsification of CPS Security</i>.</p>
-    <p class="kv"><b>Awards</b> &nbsp;5× national hackathon winner in India — Smart India Hackathon 2019, Mastek Deep Blue (×2), IET Hack N Code, RAENG.</p>
-    <p class="kv"><b>Languages</b> &nbsp;Go, Python, C, C++, JavaScript/TypeScript, Java</p>
-    <p class="kv"><b>Systems</b> &nbsp;Slurm, Kubernetes, Helm, Docker, AWS, GCP, Prometheus, Grafana, Kafka, ClickHouse, InfluxDB, MQTT, SQL</p>
+    <h2 class="sec__h">Publications</h2>
+    <p class="pub"><span><a href="https://doi.org/10.1145/3575870.3587122">Stealthy attacks formalized as STL formulas for falsification of CPS security</a> (first author)</span><span>HSCC, ACM</span></p>
+    <p class="pub"><span><a href="https://doi.org/10.1145/3575870.3589550">Analysing CPS security with falsification on the Microsoft Flight Simulator</a> (demo)</span><span>HSCC, ACM</span></p>
+    <p class="pub"><span><a href="https://scholar.google.com/scholar?q=%22Traffic+Accident+Reconstruction+Using+Monocular+Dashcam+Videos%22">Traffic accident reconstruction using monocular dashcam videos</a></span><span>M.S. thesis, Arizona State University</span></p>
+    <p class="pub"><span><a href="https://arxiv.org/abs/2106.02200">PSY‑TaLiRo: a Python toolbox for search-based test generation for cyber-physical systems</a></span><span>FMICS, Springer</span></p>
+    <p class="pub"><span><a href="https://doi.org/10.1145/3477244.3477984">Towards assurance case evidence generation through search-based testing</a></span><span>EMSOFT, ACM</span></p>
+    <p class="pub"><span><a href="https://doi.org/10.29007/fhnk">ARCH-COMP 2022 category report: falsification with unbounded resources</a></span><span>ARCH, EPiC Series in Computing</span></p>
+    <p class="pub"><span><a href="https://doi.org/10.29007/xwl1">ARCH-COMP 2021 category report: falsification with validation of results</a></span><span>ARCH, EPiC Series in Computing</span></p>
+    <p class="pub"><span><a href="https://doi.org/10.1109/icatcct44854.2018.9001954">Optical character recognition for handwritten forms with dynamic layout</a></span><span>iCATccT, IEEE</span></p>
   </section>
 
-</article>
+  <section class="sec">
+    <h2 class="sec__h">Skills</h2>
+    <p class="note"><b>Languages:</b> Go, Python, C, C++, TypeScript, Java. <b>Systems:</b> Slurm, Kubernetes, ClickHouse, Kafka, FAISS, AWS, GCP.</p>
+  </section>
 
-<p class="print-hint">
-  <a href="../">← aniruddh.tech</a> &nbsp;·&nbsp;
-  <a href="../Aniruddh_Chandratre_Resume.pdf">Download PDF</a>
-</p>
+</main>
 
 </body>
 </html>
